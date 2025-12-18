@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr-CA">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#033100" />
+    <title>JefhipBoxServeur — Coffre de fichiers + Boutique (Canada)</title>
+    <meta name="description" content="JefhipBoxServeur : plateforme canadienne de stockage, partage et monétisation de fichiers (style Dropbox) + boutique + paiement par lien Stripe." />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='96' height='96' rx='18' fill='%23033100'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-size='44' fill='%23f7931a' font-family='Arial'%3EJ%3C/text%3E%3C/svg%3E">
+    <script src="./app.js" defer></script>
+</head>
+
+<body>
+    <div class="bgGlow"></div>
+
+    <header class="topbar">
+        <div class="wrap topbarInner">
+            <div class="brand">
+                <div class="logo">J</div>
+                <div>
+                    <div class="brandName">JefhipBoxServeur</div>
+                    <div class="brandSub">Plateforme canadienne · Stockage · Boutique · Monétisation</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <button class="navBtn active" data-page="accueil">Accueil</button>
+                <button class="navBtn" data-page="coffre">Coffre</button>
+                <button class="navBtn" data-page="boutique">Boutique</button>
+                <button class="navBtn" data-page="tarifs">Tarifs</button>
+                <button class="navBtn" data-page="compte">Compte</button>
+            </nav>
+
+            <div class="topActions">
+                <div class="deviseBox">
+                    <label class="mini muted">Devise</label>
+                    <select id="devise" class="select">
+            <option value="CAD">CAD</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+          </select>
+                    <div id="deviseNom" class="mini muted"></div>
+                </div>
+
+                <button id="btnOuvrirPanier" class="btnPrimary">
+          Panier <span id="cartCount" class="badge">0</span>
+        </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap main">
+        <!-- ACCUEIL -->
+        <section class="page active" id="accueil">
+            <div class="hero">
+                <div class="heroLeft">
+                    <div class="pill ok">Nouveau · Stockage + Boutique + Paiement</div>
+                    <h1>Stocke, partage et monétise tes fichiers — <span class="grad">en dollars CAD</span>.</h1>
+                    <p class="muted">
+                        Une plateforme complète inspirée du modèle “coffre cloud” (type Dropbox) : importation, liens de partage, monétisation, boutique, panier, et exportations.
+                    </p>
+
+                    <div class="heroBtns">
+                        <button id="btnAllerCoffre" class="btnPrimary">Aller au Coffre</button>
+                        <button id="btnAllerBoutique" class="btnGhost">Voir la Boutique</button>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="statNum" id="statFichiers">0</div>
+                            <div class="mini muted">Fichiers</div>
+                        </div>
+                        <div class="stat">
+                            <div class="statNum" id="statTelechargements">0</div>
+                            <div class="mini muted">Téléchargements</div>
+                        </div>
+                        <div class="stat">
+                            <div class="statNum" id="statRevenus">0</div>
+                            <div class="mini muted">Revenus</div>
+                        </div>
+                    </div>
+
+                    <div class="notice">
+                        <b>Important :</b> backend Cloudflare (Worker + D1 + R2) prêt. Quand tu mettras tes vraies clés (Stripe / Gmail / Outlook), tout sera “vrai”.
+                    </div>
+                </div>
+
+                <div class="heroRight card">
+                    <h3>Console rapide</h3>
+                    <div class="kv">
+                        <div><span>Origine</span><b>Canada</b></div>
+                        <div><span>Devise</span><b>CAD</b></div>
+                        <div><span>Sécurité</span><b>Liens + permissions</b></div>
+                        <div><span>Stockage</span><b>Cloud (R2)</b></div>
+                    </div>
+
+                    <div class="adBox">
+                        <div class="pill warn">Publicité</div>
+                        <div class="adTitle">Hébergement rapide + sécurité</div>
+                        <div class="mini muted">Emplacement pub automatique (à brancher plus tard)</div>
+                        <button class="btnGhost full">En savoir plus</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid3">
+                <div class="card">
+                    <h3>Stockage façon “coffre cloud”</h3>
+                    <p class="muted">Importation, dossiers, liens de partage, contrôle public/privé, téléchargement.</p>
+                </div>
+                <div class="card">
+                    <h3>Monétisation</h3>
+                    <p class="muted">Fichiers payants, boutique, panier, paiements via liens Stripe (à remplacer).</p>
+                </div>
+                <div class="card">
+                    <h3>Collecte contacts</h3>
+                    <p class="muted">Email + téléphone avec consentement, export et gestion (backend à brancher).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COFFRE -->
+        <section class="page" id="coffre">
+            <div class="row">
+                <div>
+                    <h2>Coffre de fichiers</h2>
+                    <p class="muted">Glisse-dépose ou clique pour importer. Stockage cloud prévu via R2.</p>
+                </div>
+                <div class="rowBtns">
+                    <button id="btnNouveauDossier" class="btnGhost">Nouveau dossier</button>
+                    <button id="btnCreerLien" class="btnGhost">Créer un lien</button>
+                    <button id="btnExporterDropbox" class="btnPrimary">Exporter (type Dropbox)</button>
+                </div>
+            </div>
+
+            <div class="coffreLayout">
+                <aside class="side card">
+                    <h3>Dossiers</h3>
+                    <div class="sideList">
+                        <button class="sideBtn active" data-folder="Tout">Tout</button>
+                        <button class="sideBtn" data-folder="Documents">Documents</button>
+                        <button class="sideBtn" data-folder="Images">Images</button>
+                        <button class="sideBtn" data-folder="Vidéos">Vidéos</button>
+                        <button class="sideBtn" data-folder="Archives">Archives</button>
+                        <button class="sideBtn" data-folder="Autres">Autres</button>
+                    </div>
+
+                    <div class="quota">
+                        <div class="mini muted">Stockage utilisé</div>
+                        <div class="quotaRow">
+                            <b id="quotaUtilise">0</b>
+                            <span class="mini muted">/ <span id="quotaTotal">0</span></span>
+                        </div>
+                        <div class="bar">
+                            <div class="barFill" id="quotaBar" style="width:0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="notice mini">
+                        <b>Note :</b> en plan Gratuit, limites. En Pro/Entreprise, plus de stockage.
+                    </div>
+                </aside>
+
+                <section class="mainPanel">
+                    <div class="dropzone" id="dropzone">
+                        <input id="fileInput" type="file" multiple hidden />
+                        <div class="dzTitle">Importer des fichiers</div>
+                        <div class="mini muted">Glisse-dépose ici ou clique · Jusqu’à 5 Go / fichier (paramétrable)</div>
+                    </div>
+
+                    <div class="tools">
+                        <div class="search">
+                            <input id="champRecherche" class="input" placeholder="Rechercher dans tes fichiers…" />
+                        </div>
+                        <div class="rightTools">
+                            <select id="tri" class="select">
+                <option value="recent">Tri : récent</option>
+                <option value="nom">Tri : nom</option>
+                <option value="taille">Tri : taille</option>
+              </select>
+
+                            <div class="deviseBox small">
+                                <label class="mini muted">Devise</label>
+                                <select id="devise2" class="select">
+                  <option value="CAD">CAD</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                </select>
+                                <div id="deviseNom2" class="mini muted"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="listHead">
+                        <div>Nom</div>
+                        <div>Visibilité</div>
+                        <div>Télécharg.</div>
+                        <div>Prix</div>
+                        <div>Actions</div>
+                    </div>
+                    <div id="listeFichiers" class="list"></div>
+                </section>
+            </div>
+        </section>
+
+        <!-- BOUTIQUE -->
+        <section class="page" id="boutique">
+            <div class="row">
+                <div>
+                    <h2>Boutique</h2>
+                    <p class="muted">Produits, options, abonnements et packs. Paiement via lien Stripe (placeholder).</p>
+                </div>
+                <div class="rowBtns">
+                    <select id="filtreProduit" class="select">
+            <option value="tout">Tout</option>
+            <option value="abonnement">Abonnements</option>
+            <option value="unique">Achats uniques</option>
+            <option value="mensuel">Options mensuelles</option>
+          </select>
+                    <button id="btnVoirTarifs" class="btnGhost">Voir les tarifs</button>
+                </div>
+            </div>
+
+            <div id="produitsWrap" class="products"></div>
+        </section>
+
+        <!-- TARIFS -->
+        <section class="page" id="tarifs">
+            <h2>Tarifs</h2>
+            <p class="muted">Devise CAD par défaut. Les boutons “payer” ouvrent des liens Stripe (à remplacer).</p>
+
+            <div class="pricing">
+                <div class="priceCard card">
+                    <div class="pill">Gratuit</div>
+                    <h3>Plan Gratuit</h3>
+                    <p class="muted">Idéal pour démarrer. Limites de stockage et quotas.</p>
+                    <div class="price">$0.00 <span class="mini muted">CAD</span></div>
+                    <ul class="ul">
+                        <li>Stockage de base</li>
+                        <li>Liens de partage</li>
+                        <li>Publicités visibles</li>
+                    </ul>
+                    <button id="btnPlanGratuit" class="btnGhost full">Activer Gratuit</button>
+                </div>
+
+                <div class="priceCard card popular">
+                    <div class="pill ok">Populaire</div>
+                    <h3>Plan Pro</h3>
+                    <p class="muted">Monétisation, plus de stockage, meilleure bande passante.</p>
+                    <div class="price">$14.99 <span class="mini muted">CAD / mois</span></div>
+                    <ul class="ul">
+                        <li>Fichiers illimités (selon config)</li>
+                        <li>Monétisation</li>
+                        <li>Exportations</li>
+                        <li>Assistance prioritaire</li>
+                    </ul>
+                    <button id="btnPlanPro" class="btnPrimary full">Payer (lien Stripe)</button>
+                </div>
+
+                <div class="priceCard card">
+                    <div class="pill warn">Entreprise</div>
+                    <h3>Plan Entreprise</h3>
+                    <p class="muted">Équipe, sécurité, journaux, intégrations.</p>
+                    <div class="price">$49.99 <span class="mini muted">CAD / mois</span></div>
+                    <ul class="ul">
+                        <li>Équipe et rôles</li>
+                        <li>Sécurité avancée</li>
+                        <li>Journalisation</li>
+                        <li>Support dédié</li>
+                    </ul>
+                    <button id="btnPlanEntreprise" class="btnGhost full">Payer (lien Stripe)</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>FAQ</h3>
+                <div class="faq">
+                    <details>
+                        <summary>Le stockage est-il vraiment cloud ?</summary>
+                        <p class="muted">Oui : R2 côté Cloudflare. Ici, placeholders prêts à brancher.</p>
+                    </details>
+                    <details>
+                        <summary>Paiement : comment ça devient réel ?</summary>
+                        <p class="muted">Tu remplaces les faux liens par tes sessions Stripe (backend Worker).</p>
+                    </details>
+                    <details>
+                        <summary>Gmail / Outlook : comment connecter ?</summary>
+                        <p class="muted">On active OAuth côté Worker + stockage sécurisé des jetons (D1).</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPTE -->
+        <section class="page" id="compte">
+            <div class="row">
+                <div>
+                    <h2>Compte</h2>
+                    <p class="muted">Coordonnées + consentement + connexion courriel (simulation → réel via backend).</p>
+                </div>
+                <div class="rowBtns">
+                    <button id="btnConnecterGmail" class="btnGhost">Connecter Gmail</button>
+                    <button id="btnConnecterOutlook" class="btnGhost">Connecter Outlook</button>
+                </div>
+            </div>
+
+            <div class="grid2">
+                <div class="card">
+                    <h3>Coordonnées</h3>
+                    <form id="formContact">
+                        <label class="mini muted">Adresse courriel</label>
+                        <input id="email" class="input" type="email" placeholder="ex: moi@exemple.ca" />
+
+                        <label class="mini muted" style="margin-top:10px;">Téléphone</label>
+                        <input id="tel" class="input" type="tel" placeholder="ex: +1 (514) 000-0000" />
+
+                        <label class="check" style="margin-top:10px;">
+              <input id="consent" type="checkbox" />
+              J’accepte d’être contacté (consentement).
+            </label>
+
+                        <button class="btnPrimary full" style="margin-top:12px;" type="submit">Enregistrer</button>
+                    </form>
+
+                    <div class="notice mini" style="margin-top:12px;">
+                        <b>Canada :</b> ajoute tes pages légales plus tard (confidentialité, conditions, cookies).
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Résumé</h3>
+                    <div id="compteResume"></div>
+                    <div class="mini muted" style="margin-top:10px;">Statut courriel : <b id="courrielStatut">Non connecté</b></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footerInner">
+            <div class="footLeft">
+                <div class="brand small">
+                    <div class="logo">J</div>
+                    <div>
+                        <div class="brandName">JefhipBoxServeur</div>
+                        <div class="brandSub">Canada · Cloudflare Pages + Workers + R2 + D1</div>
+                    </div>
+                </div>
+                <p class="muted mini">© <span id="annee"></span> — Tous droits réservés.</p>
+            </div>
+
+            <div class="footLinks">
+                <a class="link" href="#" onclick="return false;">Conditions</a>
+                <a class="link" href="#" onclick="return false;">Confidentialité</a>
+                <a class="link" href="#" onclick="return false;">Cookies</a>
+                <a class="link" href="#" onclick="return false;">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Panier (tiroir) -->
+    <div id="drawerOverlay" class="overlay" hidden></div>
+    <aside id="drawer" class="drawer" hidden>
+        <div class="drawerHead">
+            <h3>Panier</h3>
+            <button id="btnFermerPanier" class="iconClose" aria-label="Fermer">×</button>
+        </div>
+        <div id="drawerItems" class="drawerItems"></div>
+
+        <div class="drawerTotals">
+            <div class="row2"><span class="muted">Sous-total</span><b id="drawerSousTotal">$0.00</b></div>
+            <div class="row2"><span class="muted">Total</span><b id="drawerTotal">$0.00</b></div>
+            <button id="btnPayer" class="btnPrimary full">Payer (lien Stripe)</button>
+            <button id="btnVider" class="btnGhost full">Vider le panier</button>
+        </div>
+    </aside>
+
+    <!-- Modale -->
+    <div id="modalOverlay" class="overlay" hidden></div>
+    <div id="modal" class="modal" hidden>
+        <div class="modalHead">
+            <h3 id="modalTitle">Fenêtre</h3>
+            <button id="btnFermerModal" class="iconClose" aria-label="Fermer">×</button>
+        </div>
+        <div id="modalBody" class="modalBody"></div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+</body>
+
+</html>

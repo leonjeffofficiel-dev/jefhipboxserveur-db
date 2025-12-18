@@ -1,0 +1,18 @@
+{
+    "name": "jefhipboxserveur-worker",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "wrangler dev --local",
+        "deploy": "wrangler deploy",
+        "tail": "wrangler tail",
+        "db:init": "wrangler d1 execute JEFHIPBOX_DB --file=./schema.sql"
+    },
+    "dependencies": {
+        "hono": "^4.6.12"
+    },
+    "devDependencies": {
+        "wrangler": "^4.25.0"
+    }
+}

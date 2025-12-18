@@ -1,0 +1,33 @@
+name = "jefhipboxserveur-api"
+main = "src/index.js"
+compatibility_date = "2025-12-18"
+workers_dev = true
+
+    [vars]
+APP_NOM = "JefhipBoxServeur"
+APP_PAYS = "Canada"
+DEVISE = "CAD"
+API_URL = "https://jefhipboxserveur-api.leonjeffofficiel.workers.dev"
+
+
+FRONTEND_URL = "https://jefhipboxserveur.pages.dev"
+FRONTEND_URL_ALT = "https://jefhipboxserveur.pages.dev"
+
+STRIPE_LIEN_PANIER = "https://paiement-stripe.exemple/checkout/panier"
+STRIPE_LIEN_PLAN_PRO = "https://paiement-stripe.exemple/checkout/plan-pro"
+STRIPE_LIEN_PLAN_ENTREPRISE = "https://paiement-stripe.exemple/checkout/plan-entreprise"
+
+GOOGLE_CLIENT_ID = "google-client-id-placeholder"
+GOOGLE_CLIENT_SECRET = "google-client-secret-placeholder"
+MICROSOFT_CLIENT_ID = "ms-client-id-placeholder"
+MICROSOFT_CLIENT_SECRET = "ms-client-secret-placeholder"
+
+CLE_ADMIN = "change-moi-avec-une-cle-longue"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jefhipboxserveur-db"
+database_id = "86efafff-3ee8-4b0f-b3b5-14418cfe0609"
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "jefhipboxserveur-fichiers"
